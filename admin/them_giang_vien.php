@@ -1,6 +1,5 @@
 <?php
 session_start();
-include_once "nav_bar.php";
 include_once "../connection.php";
 global $conn;
 
@@ -26,6 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,24 +33,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="../src/css/form.css"> <!-- Liên kết file CSS -->
 
 </head>
+
 <body>
-<div class="form-container">
-<form method="POST" action="">
-    <label for="fullname">Họ và Tên:</label>
-    <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required>
-    <br><br>
-    <label for="email">Email cấp: </label>
-    <input type="text" id="email" name="email" placeholder="Nhập email cấp cho giảng viên" required>
-    <br><br>
-    <label for="dob">Ngày sinh: </label>
-    <input type="date" id="teacher_dob" name="teacher_dob" placeholder="Nhập ngày sinh giảng viên" required>
-    <br><br>
-    <label for="teacher_id">Mã giảng viên: </label>
-    <input type="text" id="teacher_id" name="teacher_id" placeholder="Nhập mã giảng viên" required>
-    <br><br>
-    <button type="submit">Thêm giảng viên</button>
-</form>
-</div>
-<?php include_once "../footer.php"; ?>
+    <?php include_once "nav_bar.php"; ?>
+    <div class="form-container">
+        <form method="POST" action="">
+            <label for="fullname">Họ và Tên:</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên" required>
+            <br><br>
+            <label for="email">Email cấp: </label>
+            <input type="text" id="email" name="email" placeholder="Nhập email cấp cho giảng viên" required>
+            <br><br>
+            <label for="dob">Ngày sinh: </label>
+            <input type="date" id="teacher_dob" name="teacher_dob" placeholder="Nhập ngày sinh giảng viên" required>
+            <br><br>
+            <label for="teacher_id">Mã giảng viên: </label>
+            <input type="text" id="teacher_id" name="teacher_id" placeholder="Nhập mã giảng viên" required>
+            <br><br>
+            <button type="submit">Thêm giảng viên</button>
+        </form>
+    </div>
+    <?php include_once "../footer.php"; ?>
 </body>
+
 </html>

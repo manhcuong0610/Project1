@@ -9,7 +9,7 @@ if (isset($_GET['subject_id'])) {
     $subject_id = $_GET['subject_id'];
 
     // Truy vấn xóa môn học
-    $sql = "DELETE FROM subject WHERE subject_id = ?";
+    $sql = "DELETE FROM [subject] WHERE subject_id = ?";
     $params = array($subject_id);
     $stmt = sqlsrv_prepare($conn, $sql, $params);
 
@@ -27,6 +27,7 @@ if (isset($_GET['subject_id'])) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,13 +60,15 @@ if (isset($_GET['subject_id'])) {
         }
     </style>
 </head>
+
 <body>
-<div class="form-container">
-    <div class="message">
-        <?php echo $message; ?>
+    <div class="form-container">
+        <div class="message">
+            <?php echo $message; ?>
+        </div>
+        <a href="/quanlymonhoc.php" class="back-button">Quay lại trang quản lý môn học</a>
     </div>
-    <a href="/quanlymonhoc.php" class="back-button">Quay lại trang quản lý môn học</a>
-</div>
 </body>
+
 </html>
 <?php include_once "../footer.php"; ?>

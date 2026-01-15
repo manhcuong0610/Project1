@@ -55,35 +55,56 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cập nhật thông tin sinh viên</title>
     <link rel="stylesheet" href="../src/css/form.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
+
 <body>
-<div class="form-container">
-    <h2>Cập nhật thông tin sinh viên</h2>
-    <form method="POST" action="">
-        <label for="student_id">MSSV:</label>
-        <input type="text" id="student_id" name="student_id" value="<?php echo htmlspecialchars($student['student_id']); ?>" required>
-        <br><br>
+    <div class="form-container">
+        <a href="quanlysinhvien.php" class="back-link">← Quay lại</a>
+        <h2>Cập nhật thông tin sinh viên</h2>
+        <form method="POST" action="">
+            <label for="student_id">MSSV:</label>
+            <input type="text" id="student_id" name="student_id"
+                value="<?php echo htmlspecialchars($student['student_id']); ?>" required>
+            <br><br>
 
-        <label for="fullname">Họ và tên:</label>
-        <input type="text" id="fullname" name="fullname" value="<?php echo htmlspecialchars($student['student_name']); ?>" required>
-        <br><br>
+            <label for="fullname">Họ và tên:</label>
+            <input type="text" id="fullname" name="fullname"
+                value="<?php echo htmlspecialchars($student['student_name']); ?>" required>
+            <br><br>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($student['email']); ?>" required>
-        <br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($student['email']); ?>"
+                required>
+            <br><br>
 
-        <label for="dob">Ngày sinh:</label>
-        <input type="date" id="dob" name="dob" value="<?php echo $student['student_dob']->format('Y-m-d'); ?>" required>
-        <br><br>
+            <label for="dob">Ngày sinh:</label>
+            <input type="date" id="dob" name="dob" value="<?php echo $student['student_dob']->format('Y-m-d'); ?>"
+                required>
+            <br><br>
 
-        <button type="submit">Cập nhật</button>
-    </form>
-</div>
-<?php include_once "../footer.php"; ?>
+            <button type="submit">Cập nhật</button>
+        </form>
+    </div>
+    <?php include_once "../footer.php"; ?>
 </body>
+
 </html>

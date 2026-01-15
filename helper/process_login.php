@@ -1,53 +1,38 @@
 <?php
-global $serverName, $connection;
 session_start();
 
 if (isset($_POST["submit"])) {
-    require_once("../connection.php");
+    require_once("../connection.php"); // Load kết nối SQL Server
 
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    // Kết nối CSDL
-    $conn = sqlsrv_connect($serverName, $connection);
-    if (!$conn) {
-        die("Database connection failed: " . print_r(sqlsrv_errors(), true));
-    }
-
-    // Sử dụng prepared statement để tránh SQL Injection
+    // Trong SQL Server, 'user' là từ khóa, nên phải dùng [user]
     $sql = "SELECT * FROM [user] WHERE username = ?";
-    $stmt = sqlsrv_prepare($conn, $sql, [$username]);
 
-    if (!$stmt || !sqlsrv_execute($stmt)) {
-        echo "Error executing SQL statement.";
-        exit();
-    }
+    // Sử dụng helper function db_fetch_one đã định nghĩa trong connection.php
+    $user = db_fetch_one($sql, [$username]);
 
-    // Lấy thông tin người dùng
-    $user = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
-
-    // Debugging: In ra thông tin người dùng
-    echo "<pre>";
-    print_r($user);  // In thông tin người dùng lấy từ cơ sở dữ liệu
-    echo "</pre>";
-
-    // Kiểm tra nếu người dùng tồn tại và mật khẩu đúng
     if ($user) {
-        // So sánh mật khẩu
-        if ($password==$user['password']) {
-            // Lưu thông tin vào session
+        if ($password === $user['password']) {
+            // Chỉ cho phép admin đăng nhập
+            if ($user['role'] !== 'admin') {
+                echo "<script>alert('Chỉ có Admin mới được phép đăng nhập!'); window.location.href='../login.php';</script>";
+                exit();
+            }
+
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_role'] = $user['role'];
+            $_SESSION['username'] = $user['username'];
 
-            // Chuyển hướng tới trang role-specific
-            $role = $user['role'];
-            header("Location: ../$role/index.php");
+            // Chuyển hướng đến trang admin
+            header("Location: ../admin/index.php");
             exit();
         } else {
-            echo "Invalid username or password.";
+            echo "<script>alert('Sai mật khẩu'); window.location.href='../login.php';</script>";
         }
     } else {
-        echo "Invalid username or password.";
+        echo "<script>alert('Sai tên đăng nhập'); window.location.href='../login.php';</script>";
     }
 }
 ?>

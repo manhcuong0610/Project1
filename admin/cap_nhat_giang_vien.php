@@ -1,6 +1,5 @@
 <?php
 session_start();
-include_once "nav_bar.php";
 include_once "../connection.php";
 global $conn;
 
@@ -55,35 +54,57 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cập nhật thông tin giảng viên</title>
     <link rel="stylesheet" href="../src/css/form.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
+
 <body>
-<div class="form-container">
-    <h2>Cập nhật thông tin giảng viên</h2>
-    <form method="POST" action="">
-        <label for="teacher_id">Mã giảng viên:</label>
-        <input type="text" id="teacher_id" name="teacher_id" value="<?php echo htmlspecialchars($teacher['teacher_id']); ?>" required>
-        <br><br>
+    <?php include_once "nav_bar.php"; ?>
+    <div class="form-container">
+        <a href="quanlygiangvien.php" class="back-link">← Quay lại</a>
+        <h2>Cập nhật thông tin giảng viên</h2>
+        <form method="POST" action="">
+            <label for="teacher_id">Mã giảng viên:</label>
+            <input type="text" id="teacher_id" name="teacher_id"
+                value="<?php echo htmlspecialchars($teacher['teacher_id']); ?>" required>
+            <br><br>
 
-        <label for="fullname">Họ và tên:</label>
-        <input type="text" id="fullname" name="fullname" value="<?php echo htmlspecialchars($teacher['teacher_name']); ?>" required>
-        <br><br>
+            <label for="fullname">Họ và tên:</label>
+            <input type="text" id="fullname" name="fullname"
+                value="<?php echo htmlspecialchars($teacher['teacher_name']); ?>" required>
+            <br><br>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($teacher['email']); ?>" required>
-        <br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($teacher['email']); ?>"
+                required>
+            <br><br>
 
-        <label for="teacher_dob">Ngày sinh:</label>
-        <input type="date" id="teacher_dob" name="teacher_dob" value="<?php echo $teacher['teacher_dob']->format('Y-m-d'); ?>" required>
-        <br><br>
+            <label for="teacher_dob">Ngày sinh:</label>
+            <input type="date" id="teacher_dob" name="teacher_dob"
+                value="<?php echo $teacher['teacher_dob']->format('Y-m-d'); ?>" required>
+            <br><br>
 
-        <button type="submit">Cập nhật</button>
-    </form>
-</div>
-<?php include_once "../footer.php"; ?>
+            <button type="submit">Cập nhật</button>
+        </form>
+    </div>
+    <?php include_once "../footer.php"; ?>
 </body>
+
 </html>

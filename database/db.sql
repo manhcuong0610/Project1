@@ -133,8 +133,8 @@ SELECT * FROM semester;
 SELECT * FROM class;
 SELECT * FROM enroll;
 
-PMC = O
-SR = V
+-- PMC = O
+-- SR = V
 USE QLHT;
 ALTER TABLE [user] ADD id NVARCHAR(10);
 

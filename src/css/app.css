@@ -5,10 +5,12 @@
 }
 
 /* Main Styling */
-html, body {
+html,
+body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.7em;
-    height: 100%; /* Đảm bảo chiều cao của body chiếm toàn bộ màn hình */
+    height: 100%;
+    /* Đảm bảo chiều cao của body chiếm toàn bộ màn hình */
     display: flex;
     flex-direction: column;
     padding-top: 30px;
@@ -19,7 +21,9 @@ a {
     text-decoration: none;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     padding-bottom: 20px;
 }
 
@@ -44,21 +48,28 @@ p {
     padding: 0 20px;
 }
 
+/* Container trong navbar không cần overflow */
+#navbar .container {
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+}
+
 /* Navbar Styling */
 #navbar {
     background: #333;
     color: #fff;
-    overflow: auto;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 1000; /* Đảm bảo navbar nằm trên các phần tử khác */
+    z-index: 1000;
+    /* Đảm bảo navbar nằm trên các phần tử khác */
     padding: 10px 0;
 }
 
 #navbar a {
-    color: #fff;
+    color: #fff !important;
 }
 
 #navbar h1 {
@@ -68,20 +79,23 @@ p {
 
 #navbar ul {
     list-style: none;
-    float: right;
+    display: flex;
+    justify-content: center;
 }
 
 #navbar ul li {
-    float: left;
+    margin: 0 10px;
 }
 
-#navbar ul li a, #logout-button {
+#navbar ul li a,
+#logout-button {
     display: block;
     padding: 20px;
     text-align: center;
 }
 
-#navbar ul li a:hover, #navbar ul li a.current {
+#navbar ul li a:hover,
+#navbar ul li a.current {
     background: #444;
     color: #f7c08a
 }
@@ -101,7 +115,8 @@ p {
 
 /* Adjust body content for navbar */
 body {
-    padding-top: 60px; /* Thêm khoảng cách trên để tránh bị che khuất bởi navbar */
+    padding-top: 60px;
+    /* Thêm khoảng cách trên để tránh bị che khuất bởi navbar */
 }
 
 /* Table Styling */
@@ -117,7 +132,8 @@ table {
     width: 100%;
 }
 
-td, th {
+td,
+th {
     text-align: center;
     padding: 9px 18px;
 }
@@ -176,7 +192,8 @@ td a:hover {
     color: #333;
 }
 
-.form-wrap h2, .form-wrap p {
+.form-wrap h2,
+.form-wrap p {
     text-align: center;
 }
 
@@ -262,14 +279,17 @@ td a:hover {
 }
 
 /* Footer Styling */
-html, body {
+html,
+body {
     display: flex;
     flex-direction: column;
-    height: 100%; /* Đảm bảo body chiếm toàn bộ chiều cao màn hình */
+    height: 100%;
+    /* Đảm bảo body chiếm toàn bộ chiều cao màn hình */
 }
 
 .content {
-    flex: 1; /* Giúp cho content chiếm không gian còn lại */
+    flex: 1;
+    /* Giúp cho content chiếm không gian còn lại */
 }
 
 hr {
